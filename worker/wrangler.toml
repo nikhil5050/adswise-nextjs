@@ -1,0 +1,7 @@
+name = "adswise-chat"
+main = "chat-worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Comma-separated list of sites allowed to call this worker
+ALLOWED_ORIGINS = "https://www.adswisemarketing.com,https://adswisemarketing.com,http://localhost:3000"

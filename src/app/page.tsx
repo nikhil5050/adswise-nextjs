@@ -7,6 +7,7 @@ import ClientsSection from "@/components/home/ClientsSection";
 import LaptopReport from "@/components/home/LaptopReport";
 import ShotInHouse from "@/components/home/ShotInHouse";
 import ScrollFillText from "@/components/home/ScrollFillText";
+import GoogleReviews from "@/components/home/GoogleReviews";
 import HeroText from "@/components/hero/HeroText";
 import HeroGlobe from "@/components/hero/HeroGlobe";
 import TeamFanOut from "@/components/sections/TeamFanOut";
@@ -163,18 +164,7 @@ export default function HomePage() {
       <section className="light center">
         <div className="wrap-wide">
           <h2 className="h-l">What clients say.</h2>
-          <div className="reviews">
-            <article className="review">
-              <div className="stars" aria-label="5 stars">★★★★★</div>
-              <p>A real Google review, 2–3 lines.</p>
-              <footer>Name, Business, Pune</footer>
-            </article>
-            <article className="review">
-              <div className="stars" aria-label="5 stars">★★★★★</div>
-              <p>A second review, ideally from another industry.</p>
-              <footer>Name, Business, City</footer>
-            </article>
-          </div>
+          <GoogleReviews />
 
           <h2 className="h-m" style={{ marginTop: "clamp(60px,8vw,100px)" }}>
             Questions business owners ask.
@@ -184,7 +174,7 @@ export default function HomePage() {
               <summary>How much does digital marketing cost in Pune?</summary>
               <p>
                 It depends on your monthly ad budget and the agency fee. Our
-                retainers start from ₹X a month plus ad spend, agreed after a
+                retainers start from ₹25,000 a month plus ad spend, agreed after a
                 free growth audit.
               </p>
             </details>

@@ -14,6 +14,7 @@ export default function ContactForm() {
   const [formData, setFormData] = useState({ name: "", email: "", number: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorDetail, setErrorDetail] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -41,11 +42,17 @@ export default function ContactForm() {
 
       if (response.ok) {
         setStatus("success");
+        setErrorDetail("");
         setFormData({ name: "", email: "", number: "", message: "" });
       } else {
+        const text = await response.text().catch(() => "");
+        console.error("EmailJS error:", response.status, text);
+        setErrorDetail(text || `Request failed (${response.status})`);
         setStatus("error");
       }
-    } catch {
+    } catch (err) {
+      console.error("EmailJS network error:", err);
+      setErrorDetail("Network error — check your connection or ad-blocker and try again.");
       setStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -123,7 +130,7 @@ export default function ContactForm() {
           {isSubmitting ? "Sending…" : "Send Message"}
         </MagneticButton>
         {status === "success" && <p className="text-sm text-growth">Thanks — we&apos;ll be in touch shortly.</p>}
-        {status === "error" && <p className="text-sm text-red-400">Something went wrong. Please try again.</p>}
+        {status === "error" && <p className="text-sm text-red-400">Something went wrong. Please try again.{errorDetail ? ` (${errorDetail})` : ""}</p>}
       </div>
     </form>
   );

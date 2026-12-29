@@ -31,7 +31,8 @@ function Person({ person, side }: { person: Leader; side: "left" | "center" | "r
     >
       <div
         role="img"
-        aria-label={person.name}
+        title={person.alt}
+        aria-label={person.alt ?? person.name}
         className={`tf-circle aspect-square w-full rounded-full bg-no-repeat ${
           isCenter
             ? "border-4 border-growth shadow-[0_0_60px_-6px_rgba(215,255,0,0.55)]"
@@ -65,7 +66,8 @@ function MobilePerson({ person, featured = false }: { person: Leader; featured?:
     <div className="tf-m-item flex flex-col items-center text-center">
       <div
         role="img"
-        aria-label={person.name}
+        title={person.alt}
+        aria-label={person.alt ?? person.name}
         className={`aspect-square rounded-full bg-no-repeat ${
           featured
             ? "w-40 border-4 border-growth shadow-[0_0_50px_-8px_rgba(215,255,0,0.55)]"

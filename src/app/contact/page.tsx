@@ -1,6 +1,7 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Users } from "lucide-react";
 import RevealText from "@/components/animations/RevealText";
 import ContactForm from "@/components/forms/ContactForm";
+import Link from "next/link";
 import { company } from "@/data/company";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -73,6 +74,19 @@ export default function ContactPage() {
                 <p className="text-ink">
                   {company.address.street}, {company.address.city}, {company.address.region}{" "}
                   {company.address.postalCode}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <Users className="mt-1 text-growth" size={20} />
+              <div>
+                <p className="text-xs uppercase tracking-widest text-muted">Founder &amp; CEO</p>
+                <p className="text-sm text-muted">
+                  <Link href="/gauravjagtap-about" className="text-ink hover:text-growth">
+                    {company.founder.name}
+                  </Link>{" "}
+                  — {company.founder.description.replace(/^Gaurav Jagtap is /, "")}
                 </p>
               </div>
             </div>

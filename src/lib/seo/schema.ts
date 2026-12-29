@@ -14,7 +14,25 @@ export const WEBSITE_ID = absoluteUrl("/#website");
 export const FOUNDER_ID = absoluteUrl("/gauravjagtap-about#gaurav-jagtap");
 
 export const FOUNDER_PAGE = "/gauravjagtap-about";
-export const FOUNDER_IMAGE = "/team/ceoo1.jpeg";
+export const FOUNDER_IMAGE = company.founder.image;
+export const FOUNDER_IMAGE_ID = absoluteUrl("/gauravjagtap-about#founder-image");
+
+/** The one official founder portrait as a first-class ImageObject. */
+export function founderImageObject() {
+  return {
+    "@type": "ImageObject",
+    "@id": FOUNDER_IMAGE_ID,
+    url: absoluteUrl(FOUNDER_IMAGE),
+    contentUrl: absoluteUrl(FOUNDER_IMAGE),
+    name: company.founder.imageTitle,
+    caption: company.founder.imageAlt,
+    description: company.founder.imageAlt,
+    encodingFormat: "image/jpeg",
+    width: company.founder.imageWidth,
+    height: company.founder.imageHeight,
+    representativeOfPage: false,
+  };
+}
 
 const provider = { "@id": ORG_ID };
 
@@ -31,7 +49,7 @@ export function siteGraph() {
         description:
           "AdsWise Marketing is a strategy-first digital marketing agency in Pune, India, founded by Gaurav Jagtap. It provides SEO, performance marketing, social media marketing, branding, website development and lead generation for businesses across India.",
         url: company.domain,
-        logo: { "@type": "ImageObject", url: absoluteUrl("/images/logo.png") },
+        logo: { "@type": "ImageObject", url: absoluteUrl("/images/logo.png"), width: 1060, height: 1060 },
         image: absoluteUrl("/images/logo.png"),
         email: company.email,
         telephone: company.phone,
@@ -93,15 +111,16 @@ export function siteGraph() {
         "@id": FOUNDER_ID,
         name: company.founder.name,
         jobTitle: company.founder.role,
-        description:
-          "Gaurav Jagtap is the Founder and CEO of AdsWise Marketing, a digital marketing agency in Pune, India. He builds measurable marketing systems that combine strategy, creative execution and performance analytics.",
+        description: company.founder.description,
         url: absoluteUrl(FOUNDER_PAGE),
-        image: absoluteUrl(FOUNDER_IMAGE),
+        mainEntityOfPage: { "@id": `${absoluteUrl(FOUNDER_PAGE)}#webpage` },
+        image: { "@id": FOUNDER_IMAGE_ID },
         worksFor: { "@id": ORG_ID },
         knowsAbout: ["Digital marketing strategy", "Growth marketing", "Performance marketing", "Marketing analytics", "Branding"],
         homeLocation: { "@type": "Place", name: "Pune, Maharashtra, India" },
         sameAs: [company.founder.linkedin],
       },
+      founderImageObject(),
     ],
   };
 }
@@ -168,7 +187,9 @@ export function webPageLd({
   description,
   path,
   mainEntity,
+  primaryImage,
 }: {
+  primaryImage?: { "@id": string };
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ProfilePage";
   name: string;
   description: string;
@@ -186,6 +207,7 @@ export function webPageLd({
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
     ...(mainEntity && { mainEntity }),
+    ...(primaryImage && { primaryImageOfPage: primaryImage }),
   };
 }
 

@@ -8,6 +8,7 @@ import GlowField from "@/components/effects/GlowField";
 // import Preloader from "@/components/layout/Preloader";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ChatWidget from "@/components/ui/ChatWidget";
 import PageTransition from "@/components/layout/PageTransition";
 import { company } from "@/data/company";
 import JsonLd from "@/components/seo/JsonLd";
@@ -84,7 +85,10 @@ export const metadata: Metadata = {
     icon: "/images/logo2.png",
     apple: "/images/logo2.png",
   },
-  ...(verification && { verification: { google: verification } }),
+  verification: {
+    ...(verification && { google: verification }),
+    other: { "facebook-domain-verification": "804n43q08ofvafow8osq608for1kjk" },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -159,6 +163,7 @@ fbq('track', 'PageView');`}
           </PageTransition>
           <Footer />
         </SmoothScroll>
+        <ChatWidget />
       </body>
     </html>
   );

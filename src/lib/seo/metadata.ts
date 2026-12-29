@@ -9,6 +9,9 @@ interface PageMetaInput {
   /** Route path, e.g. "/services". Used for the canonical tag and og:url. */
   path: string;
   image?: string;
+  /** Alt text for the social image; defaults to the page title. */
+  imageAlt?: string;
+  imageSize?: { width: number; height: number };
   type?: "website" | "article" | "profile";
   /** Skip the "| AdsWise Marketing" title template (for titles that already carry the brand). */
   absoluteTitle?: boolean;
@@ -25,6 +28,8 @@ export function pageMetadata({
   description,
   path,
   image = DEFAULT_OG_IMAGE,
+  imageAlt,
+  imageSize,
   type = "website",
   absoluteTitle = false,
   publishedTime,
@@ -45,14 +50,14 @@ export function pageMetadata({
       locale: "en_IN",
       title: socialTitle,
       description,
-      images: [{ url: image, alt: title }],
+      images: [{ url: image, alt: imageAlt ?? title, ...imageSize }],
       ...(publishedTime && { publishedTime }),
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [image],
+      images: imageAlt ? [{ url: image, alt: imageAlt }] : [image],
     },
   };
 }

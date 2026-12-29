@@ -7,13 +7,13 @@ import TeamFanOut from "@/components/sections/TeamFanOut";
 import TeamGrid from "@/components/sections/TeamGrid";
 import { founder, companyStory, strategicGrowthFramework, differentiators, industriesWeWorkWith } from "@/data/about";
 import { team } from "@/data/team";
+import { company } from "@/data/company";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswer from "@/components/templates/QuickAnswer";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { FOUNDER_ID, FOUNDER_IMAGE, FOUNDER_PAGE, breadcrumbLd, webPageLd } from "@/lib/seo/schema";
+import { FOUNDER_ID, FOUNDER_IMAGE, FOUNDER_IMAGE_ID, FOUNDER_PAGE, breadcrumbLd, webPageLd } from "@/lib/seo/schema";
 
-const founderAnswer =
-  "Gaurav Jagtap is the Founder and CEO of AdsWise Marketing, a strategy-first digital marketing agency based in Pune, Maharashtra. He started AdsWise to make digital marketing generate measurable business outcomes — qualified enquiries and revenue — rather than impressions and clicks, and leads the agency's growth strategy, marketing systems and performance analytics for clients across India.";
+const founderAnswer = company.founder.description;
 
 export const metadata = pageMetadata({
   title: "Gaurav Jagtap — Founder of AdsWise Marketing | About Us",
@@ -21,6 +21,8 @@ export const metadata = pageMetadata({
     "Meet Gaurav Jagtap, Founder & CEO of AdsWise Marketing — a strategy-first digital marketing agency in Pune. Our story, leadership team, growth framework and the industries we serve.",
   path: FOUNDER_PAGE,
   image: FOUNDER_IMAGE,
+  imageAlt: company.founder.imageAlt,
+  imageSize: { width: company.founder.imageWidth, height: company.founder.imageHeight },
   type: "profile",
   absoluteTitle: true,
   keywords: ["Gaurav Jagtap", "Gaurav Jagtap AdsWise", "AdsWise Marketing founder", "digital marketing agency Pune"],
@@ -37,6 +39,7 @@ export default function AboutUsPage() {
             description: founderAnswer,
             path: FOUNDER_PAGE,
             mainEntity: { "@id": FOUNDER_ID },
+            primaryImage: { "@id": FOUNDER_IMAGE_ID },
           }),
           breadcrumbLd([{ name: "About Gaurav Jagtap", path: FOUNDER_PAGE }]),
         ]}
@@ -67,11 +70,14 @@ export default function AboutUsPage() {
             <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-growth/30">
               <Image
                 src={FOUNDER_IMAGE}
-                alt="Gaurav Jagtap, Founder and CEO of AdsWise Marketing, Pune"
-                fill
+                alt={company.founder.imageAlt}
+                title={company.founder.imageTitle}
+                width={company.founder.imageWidth}
+                height={company.founder.imageHeight}
                 sizes="112px"
-                className="object-cover"
-                style={{ objectPosition: "40% 33%" }}
+                loading="lazy"
+                className="h-full w-full scale-[1.7] object-cover"
+                style={{ objectPosition: "50% 24%", transformOrigin: "52% 45%" }}
               />
             </div>
             <div>

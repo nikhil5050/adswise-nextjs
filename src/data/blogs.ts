@@ -317,7 +317,7 @@ at Adswise Marketing today. </p>
     date: "Nov 11, 2025",
     readTime: "6 min read",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+      "https://landingi.com/wp-content/uploads/2024/10/digital_marketing_tools.webp",
     tags: ["Social Media", "Marketing Tools", "Engagement"],
     views: "7.3K",
     content: `
@@ -379,13 +379,13 @@ to enhance keyword tracking, content visibility, and integrated digital strategy
   {
     slug: "digital-marketing-7-types-you-must-know-in-2026",
     id: 5,
-    title: "Digital Marketing: 7 Types You Must Know in 2026",
+    title: "Digital Marketing: 7 Types You Must Know in 2027",
     excerpt:
       "Find out about 7 vital Mores of digital marketing in 2026 to expand your business, generate leads, and earn profit with tested tactics.",
     category: "Digital Marketing",
     date: "Nov 10, 2025",
     readTime: "8 min read",
-    image: "https://adswisemarketing.com/public/blog5.png",
+    image: "https://hashtagdigitalmarketing.in/images/blog/7-types-of-digital-marketing.webp",
     tags: ["Digital Marketing", "Marketing Types", "Business Growth"],
     views: "4.2K",
     content: `
@@ -552,7 +552,7 @@ to enhance keyword tracking, content visibility, and integrated digital strategy
     date: "May 04, 2026",
     readTime: "7 min read",
     image:
-      "https://images.unsplash.com/photo-1589254065878-42c9da997008?w=800&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgucaPcdMg1Gu89rmOGYCq6RXo-5ldD6xW_1PtRd3NfhIrFmaogI4am9Q&s=10",
     tags: ["Digital Marketing", "Beginners", "Basics"],
     views: "1.2K",
     content: `
@@ -677,7 +677,7 @@ to enhance keyword tracking, content visibility, and integrated digital strategy
     date: "May 04, 2026",
     readTime: "6 min read",
     image:
-      "https://i.pinimg.com/736x/72/eb/06/72eb0622cbdc2a08a68ed24167d4b780.jpg",
+      "https://www.milesweb.in/blog/wp-content/uploads/2026/01/seo-trends-2026.png",
     tags: ["SEO", "Trends", "2026"],
     views: "850",
     content: `
@@ -2181,7 +2181,7 @@ to enhance keyword tracking, content visibility, and integrated digital strategy
     date: "May 04, 2026",
     readTime: "7 min read",
     image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH8MNrTGdukXTpTeKZZbFZ5oS-XFmdOwK8FW57T9DQ0A&s=10",
     tags: ["Digital Marketing", "Tools", "SEO", "Automation"],
     views: "1.4K",
     content: `

@@ -42,13 +42,22 @@ export default function BlogPage() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {blogs.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col gap-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-surface">
+                {/* Blurred copy fills the gaps left when an image's ratio differs from the card's. */}
+                <Image
+                  src={post.image}
+                  alt=""
+                  aria-hidden
+                  fill
+                  className="scale-110 object-cover opacity-50 blur-xl"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
-                  className="object-cover transition-transform duration-700 ease-expo-out group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-contain transition-transform duration-700 ease-expo-out group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>
               <span className="text-xs uppercase tracking-widest text-muted">

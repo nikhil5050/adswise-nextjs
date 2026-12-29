@@ -25,7 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("", 1, "weekly"),
     entry("/services", 0.9, "weekly"),
     entry("/industry", 0.8, "weekly"),
-    entry("/gauravjagtap-about", 0.8),
+    {
+      ...entry("/gauravjagtap-about", 0.8),
+      // Image sitemap: the official founder portrait is tied to the founder page.
+      images: [`${company.domain}${company.founder.image}`],
+    },
     entry("/contact", 0.8),
     entry("/case-studies", 0.7),
     entry("/blog", 0.7, "weekly"),
